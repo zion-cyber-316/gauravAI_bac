@@ -17,6 +17,7 @@ export const login = async (req, res) => {
     try {
         console.log("hiii")
         const { name,email,avatar } = req.body
+        console.log(name,email,avatar)
    
         let user = await User.findOne({
             email : email
