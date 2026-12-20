@@ -29,10 +29,10 @@ app.use(cors({
 app.use(express.json())
 app.use(cookieParser())
 app.use("/api/auth",AuthRouter)
-app.use("/api/chat",protect,ChatRouter)
-app.use("/api/agent",protect,AgentRouter)
-app.use("/api/billing",protect,BillingRouter)
-app.get("/api/me",protect,getCurrentUser)
+app.use("/api/chat",ChatRouter)
+app.use("/api/agent",AgentRouter)
+app.use("/api/billing",BillingRouter)
+app.get("/api/me",getCurrentUser)
 
 
 
