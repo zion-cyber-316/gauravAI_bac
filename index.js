@@ -22,12 +22,29 @@ const app = express()
 
 const port = process.env.PORT || 3000
 
+// app.use(cors({
+//     origin:process.env.FRONTEND_URL,
+//     credentials:true
+// }))
+// app.use(express.json())
+// app.use(cookieParser())
+
+
 app.use(cors({
-    origin:process.env.FRONTEND_URL,
-    credentials:true
-}))
-app.use(express.json())
-app.use(cookieParser())
+    origin: [
+        "http://localhost:5173",
+        "https://gauravai-frontend.onrender.com"
+    ],
+    credentials: true
+}));
+
+app.use(express.json());
+app.use(cookieParser());
+
+
+
+
+
 app.use("/api/auth",AuthRouter)
 app.use("/api/chat",protect,ChatRouter)
 app.use("/api/agent",protect,AgentRouter)
